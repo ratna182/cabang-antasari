@@ -45,24 +45,26 @@ interface KasirSesi {
 }
 
 interface RiwayatClientProps {
-  session: { warungKode: string | null; role: string }
   initialKasirSesis: KasirSesi[]
   initialStartDate?: string
   initialEndDate?: string
 }
 
-export default function RiwayatClient({ session, initialKasirSesis, initialStartDate, initialEndDate }: RiwayatClientProps) {
+export default function RiwayatClient({ initialKasirSesis, initialStartDate, initialEndDate }: RiwayatClientProps) {
   const [kasirSesis] = useState<KasirSesi[]>(initialKasirSesis)
   const [search, setSearch] = useState('')
   const [printerWidth, setPrinterWidth] = useState<'58mm' | '80mm'>('80mm')
   const [showPrinterSetup, setShowPrinterSetup] = useState(false)
 
   useEffect(() => {
-    const saved = loadPrinterConfig()
-    if (saved) {
-      setPrinterWidth(saved.width)
-      printer.autoReconnect()
-    }
+    const t = window.setTimeout(() => {
+      const saved = loadPrinterConfig()
+      if (saved) {
+        setPrinterWidth(saved.width)
+        printer.autoReconnect()
+      }
+    }, 0)
+    return () => window.clearTimeout(t)
   }, [])
 
   const filtered = kasirSesis.filter((s) => {
@@ -76,7 +78,7 @@ export default function RiwayatClient({ session, initialKasirSesis, initialStart
       <div className="no-print" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem', marginBottom: '1.75rem' }}>
         <div>
           <h1 style={{ fontSize: '1.75rem', marginBottom: '4px' }}>Riwayat Laporan Harian</h1>
-          <p className="text-secondary text-sm">{kasirSesis.length} sesi kasir • {session.role === 'OWNER' ? 'Semua cabang' : `Cabang: ${session.warungKode}`}</p>
+          <p className="text-secondary text-sm">{kasirSesis.length} sesi kasir • Semua cabang</p>
         </div>
         <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
           <form style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>

@@ -27,8 +27,6 @@ export default async function RiwayatPage({
 
   const kasirSesis = await prisma.kasirSesi.findMany({
     where: {
-      warungId: session.warungId ?? undefined,
-      ...(session.role === 'KASIR' ? { ditutupOleh: session.id } : {}),
       ...(tanggalFilter ? { tanggal: tanggalFilter } : {}),
     },
     include: {
@@ -161,7 +159,7 @@ export default async function RiwayatPage({
     <div className="app-container">
       <Navbar session={session} activePage="riwayat" />
       <div className="content-area">
-        <RiwayatClient session={session} initialKasirSesis={serializedSesis} initialStartDate={mulai} initialEndDate={sampai} />
+        <RiwayatClient initialKasirSesis={serializedSesis} initialStartDate={mulai} initialEndDate={sampai} />
       </div>
     </div>
   )
