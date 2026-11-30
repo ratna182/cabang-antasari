@@ -1,4 +1,4 @@
-import type { PrinterConfig, PrinterStatus, IMinPrinterSDK } from './types'
+import type { PrinterConfig, PrinterStatus, IMinPrinterSDK, IMinPrintJobResult } from './types'
 
 type StatusListener = (status: PrinterStatus) => void
 
@@ -18,7 +18,7 @@ const ESCPOS = {
   INIT: new Uint8Array([0x1B, 0x40]), // Initialize printer
   FEED_LINE: new Uint8Array([0x0A]), // Feed line
   FEED_LINES: (n: number) => new Uint8Array([0x1B, 0x64, n]), // Feed n lines
-  CUT_PAPER: new Uint8Array([0x1D, 0x56, 0x42, 0x00]), // Cut paper
+  CUT_PAPER: new Uint8Array([0x1D, 0x56, 0x00]), // Full cut paper (no extra feed)
   SET_BOLD: new Uint8Array([0x1B, 0x45, 0x01]), // Bold on
   UNSET_BOLD: new Uint8Array([0x1B, 0x45, 0x00]), // Bold off
   SET_ALIGN_CENTER: new Uint8Array([0x1B, 0x61, 0x01]), // Center align
@@ -34,7 +34,11 @@ declare global {
       connect: () => Promise<boolean>
       disconnect: () => Promise<void>
       print: (base64Data: string) => Promise<boolean>
+      printJob?: (jobId: string, base64Data: string) => Promise<string> | string
       getStatus: () => Promise<string>
+      getDiagnostics?: () => Promise<string> | string
+      getAppVersion?: () => Promise<string> | string
+      tesCetakSpp?: (paperWidth?: string) => Promise<string> | string
       isSupported: () => boolean
     }
   }
@@ -75,10 +79,29 @@ class IMinPrinter implements IMinPrinterSDK {
 
   isSupported(): boolean {
     if (typeof window === 'undefined') return false
-    return !!window.IMinPrinter?.isSupported?.()
+    return !!window.IMinPrinter
   }
 
   async connect(): Promise<boolean> {
+    return this.connectWithTimeout(10000)
+  }
+
+  /**
+   * Force reconnect - useful when printer was working then stopped
+   * Call this from UI if print fails
+   */
+  async reconnect(): Promise<boolean> {
+    this.log('Force reconnecting...')
+    this.connected = false
+    this.setStatus('idle')
+    try {
+      await window.IMinPrinter?.disconnect()
+    } catch {}
+    await new Promise(r => setTimeout(r, 500))
+    return this.connectWithTimeout(15000)
+  }
+
+  private async connectWithTimeout(timeoutMs: number): Promise<boolean> {
     if (!this.isSupported()) {
       this.logError('iMin Printer SDK not supported')
       this.setStatus('unsupported')
@@ -90,18 +113,26 @@ class IMinPrinter implements IMinPrinterSDK {
       this.lastError = ''
       this.log('Connecting to iMin built-in printer...')
 
-      const result = await window.IMinPrinter!.connect()
+      const initResult = await window.IMinPrinter!.connect()
       
-      if (result) {
-        this.connected = true
-        this.setStatus('connected')
-        this.log('Connected to iMin built-in printer')
-        return true
-      } else {
-        this.logError('Failed to connect to iMin printer')
-        this.setStatus('idle')
-        return false
+      const startTime = Date.now()
+      while (Date.now() - startTime < timeoutMs) {
+        await new Promise(r => setTimeout(r, 500))
+        const status = await window.IMinPrinter!.getStatus()
+        if (status === 'connected') {
+          this.connected = true
+          this.setStatus('connected')
+          this.log('Connected to iMin built-in printer')
+          return true
+        }
+        if (status === 'error') {
+          break
+        }
       }
+      
+      this.logError('Connection timeout or failed')
+      this.setStatus('idle')
+      return false
     } catch (e) {
       this.logError('Connection failed', e)
       this.setStatus('idle')
@@ -131,11 +162,8 @@ class IMinPrinter implements IMinPrinterSDK {
     try {
       this.log(`Printing ${data.length} bytes...`)
       
-      // Convert to base64 for WebView bridge
-      const base64 = btoa(String.fromCharCode(...data))
-      const result = await window.IMinPrinter!.print(base64)
-      
-      if (result) {
+      const result = await this.printJob(`legacy-${Date.now()}`, data)
+      if (result.ok) {
         this.log('Print completed successfully')
         return true
       } else {
@@ -145,6 +173,33 @@ class IMinPrinter implements IMinPrinterSDK {
     } catch (e) {
       this.logError('Print error', e)
       return false
+    }
+  }
+
+  async printJob(jobId: string, data: Uint8Array): Promise<IMinPrintJobResult> {
+    if (!this.connected) {
+      return { ok: false, status: 'failed', error: 'Printer iMin belum terhubung', attempts: 0 }
+    }
+
+    try {
+      let binary = ''
+      for (let offset = 0; offset < data.length; offset += 8192) {
+        binary += String.fromCharCode(...data.subarray(offset, offset + 8192))
+      }
+      const base64 = btoa(binary)
+      const bridge = window.IMinPrinter
+      if (!bridge) return { ok: false, status: 'failed', error: 'Bridge IMinPrinter tidak tersedia di APK', attempts: 0 }
+      if (!bridge?.printJob) {
+        const ok = await bridge?.print(base64)
+        return { ok: !!ok, status: ok ? 'printed' : 'failed', error: ok ? null : 'Printer iMin gagal mencetak', attempts: 1 }
+      }
+      const raw = await bridge.printJob(jobId, base64)
+      const result = JSON.parse(raw) as IMinPrintJobResult
+      if (!result.ok) this.logError(result.error || `Print ${result.status}`)
+      return result
+    } catch (e) {
+      this.logError('Print error', e)
+      return { ok: false, status: 'failed', error: 'Bridge iMin tidak dapat memproses job', attempts: 0 }
     }
   }
 
@@ -159,6 +214,36 @@ class IMinPrinter implements IMinPrinterSDK {
       return mappedStatus
     } catch {
       return 'error'
+    }
+  }
+
+  async getDiagnostics(): Promise<string | null> {
+    try {
+      const raw = await window.IMinPrinter?.getDiagnostics?.()
+      return raw || null
+    } catch (error) {
+      this.logError('Diagnostics failed', error)
+      return null
+    }
+  }
+
+  async getAppVersion(): Promise<string | null> {
+    try {
+      const raw = await window.IMinPrinter?.getAppVersion?.()
+      return raw || null
+    } catch (error) {
+      this.logError('App version failed', error)
+      return null
+    }
+  }
+
+  async testSpp(paperWidth: '58mm' | '80mm' = '58mm'): Promise<Record<string, unknown> | null> {
+    try {
+      const raw = await window.IMinPrinter?.tesCetakSpp?.(paperWidth)
+      return raw ? JSON.parse(raw) as Record<string, unknown> : null
+    } catch (error) {
+      this.logError('SPP test failed', error)
+      return null
     }
   }
 

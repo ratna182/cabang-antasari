@@ -23,3 +23,10 @@ export interface IMinPrinterSDK {
   getStatus(): Promise<PrinterStatus>
   isSupported(): boolean
 }
+
+export interface IMinPrintJobResult {
+  ok: boolean
+  status: 'printed' | 'failed' | 'unknown'
+  error: string | null
+  attempts: number
+}
