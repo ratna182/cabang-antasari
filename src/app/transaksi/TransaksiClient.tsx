@@ -274,7 +274,7 @@ export default function TransaksiClient({ session, menus: initialMenus, initialA
     if (completedTransaksi) {
       setPrinting(true)
       try {
-        const printWindow = window.open('', '_blank', 'width=280,height=500')
+        const printWindow = window.open('', '_blank', 'width=320,height=600')
         if (printWindow) {
           const receiptEl = document.querySelector('.print-receipt')
           const receiptHTML = receiptEl ? receiptEl.outerHTML : ''
@@ -284,7 +284,7 @@ export default function TransaksiClient({ session, menus: initialMenus, initialA
             <html>
             <head>
               <meta charset="utf-8">
-              <meta name="viewport" content="width=device-width, initial-scale=1">
+              <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
               <title>Cetak Struk</title>
               <style>
                 @page { size: auto; margin: 0; }
