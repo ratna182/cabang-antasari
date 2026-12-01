@@ -1,0 +1,43 @@
+# android/app/src/main/java/id/vianjaya/kasir/cabang1/SppPrinter.java
+
+- SppPrinter · class · L35-L485 — public final class SppPrinter
+- SppPrinter · method · L61-L63 — public SppPrinter(Context context)
+- normalizePaperWidth · method · L65-L69 — public static String normalizePaperWidth(String paperWidth)
+- connectionState · method · L71-L73 — public String connectionState()
+- lastConnectAt · method · L75-L77 — public long lastConnectAt()
+- selectedMac · method · L79-L81 — public String selectedMac()
+- selectionReason · method · L83-L85 — public String selectionReason()
+- bluetoothEnabled · method · L87-L90 — public boolean bluetoothEnabled()
+- probeConnect · method · L93-L103 — public JSONObject probeConnect()
+- print · method · L105-L115 — public JSONObject print(byte[] data, String paperWidth)
+- printTest · method · L117-L124 — public JSONObject printTest(String paperWidth)
+- refreshState · method · L127-L140 — public JSONObject refreshState()
+- snapshot · method · L142-L154 — public JSONObject snapshot()
+- bondedDevices · method · L157-L165 — public JSONArray bondedDevices()
+- shutdown · method · L167-L171 — public void shutdown()
+- forgetConnection · method · L173-L175 — public void forgetConnection()
+- await · method · L177-L195 — private JSONObject await(Future<JSONObject> future, String errorClass, PrintState state)
+- settled · method · L198-L201 — private JSONObject settled(String errorClass, Throwable error, PrintState state)
+- withSocket · method · L203-L216 — private JSONObject withSocket(PrintState state, SocketAction action)
+- openSocketAndReport · method · L218-L236 — private JSONObject openSocketAndReport(BluetoothAdapter adapter, Selection selection, PrintState state, byte[] data)
+- send · method · L238-L268 — private JSONObject send(BluetoothAdapter adapter, Selection selection, byte[] data, PrintState state)
+- openSocket · method · L270-L296 — private BluetoothSocket openSocket(BluetoothAdapter adapter, BluetoothDevice device, boolean reflection, PrintState state) throws Exception
+- write · method · L298-L323 — private JSONObject write(BluetoothSocket socket, byte[] data, PrintState state)
+- reflectionSocket · method · L325-L329 — private BluetoothSocket reflectionSocket(BluetoothDevice device) throws Exception
+- requireAdapter · method · L331-L339 — private BluetoothAdapter requireAdapter()
+- selectDevice · method · L341-L347 — private Selection selectDevice(Set<BluetoothDevice> bonded)
+- markConnected · method · L349-L357 — private void markConnected(Selection selection)
+- bluetoothOff · method · L359-L372 — private JSONObject bluetoothOff()
+- noDevice · method · L374-L388 — private JSONObject noDevice(BluetoothAdapter adapter)
+- bondedDevices · method · L390-L400 — private JSONArray bondedDevices(Set<BluetoothDevice> bonded) throws Exception
+- success · method · L402-L413 — private JSONObject success(PrintState state, int bytesSent)
+- failure · method · L415-L432 — private JSONObject failure(String errorClass, Throwable error)
+- errorDetails · method · L434-L439 — private JSONObject errorDetails(Throwable error) throws Exception
+- mergeState · method · L442-L453 — public JSONObject mergeState(JSONObject diagnostics)
+- closeQuietly · method · L455-L458 — private void closeQuietly(BluetoothSocket socket)
+- closeActiveSocket · method · L460-L464 — private void closeActiveSocket()
+- SocketAction · interface · L466-L468 — private interface SocketAction
+- run · method · L467-L467 — JSONObject run() throws Exception;
+- Selection · class · L470-L478 — private static final class Selection
+- Selection · method · L474-L477 — Selection(BluetoothDevice device, String reason)
+- PrintState · class · L480-L484 — private static final class PrintState

@@ -1,0 +1,21 @@
+# android/app/src/main/java/id/vianjaya/kasir/cabang1/EscPosReceiptBuilder.java
+
+- EscPosReceiptBuilder · class · L14-L170 — public final class EscPosReceiptBuilder
+- EscPosReceiptBuilder · method · L22-L24 — public EscPosReceiptBuilder(int width)
+- forPaperWidth · method · L26-L28 — public static EscPosReceiptBuilder forPaperWidth(String paperWidth)
+- columnsForPaperWidth · method · L30-L32 — public static int columnsForPaperWidth(String paperWidth)
+- paperWidthMm · method · L34-L36 — public static int paperWidthMm(String paperWidth)
+- columns · method · L38-L40 — public int columns()
+- paperWidthMm · method · L42-L44 — public int paperWidthMm()
+- buildTestReceipt · method · L46-L78 — public byte[] buildTestReceipt(String storeName, String dateTime, String table, String payment)
+- ruler · method · L81-L85 — public String ruler()
+- rulerTens · method · L88-L95 — public String rulerTens()
+- item · method · L97-L113 — private void item(ByteArrayOutputStream out, String name, int quantity, long price)
+- rightAligned · method · L115-L118 — private String rightAligned(String left, String right)
+- rupiah · method · L120-L122 — private String rupiah(long amount)
+- padRight · method · L124-L126 — private String padRight(String value, int length)
+- repeat · method · L128-L132 — private String repeat(char value, int count)
+- text · method · L135-L148 — private void text(ByteArrayOutputStream out, String value, int maxColumns)
+- line · method · L150-L154 — private void line(ByteArrayOutputStream out, String value)
+- command · method · L156-L158 — private void command(ByteArrayOutputStream out, int... values)
+- ascii · method · L160-L169 — private String ascii(String value)

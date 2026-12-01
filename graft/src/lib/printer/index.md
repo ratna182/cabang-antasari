@@ -1,0 +1,21 @@
+# src/lib/printer/index.ts
+
+- StatusListener · type · L6-L6 — type StatusListener = (status: PrinterStatus) => void
+- UnifiedPrinter · class · L18-L240 — class UnifiedPrinter
+- status · method · L25-L27 — get status(): PrinterStatus
+- error · method · L29-L31 — get error(): string
+- connectionType · method · L33-L35 — get connectionType(): PrinterConnectionType | null
+- setStatus · method · L37-L40 — private setStatus(status: PrinterStatus)
+- log · method · L42-L44 — private log(message: string, ...args: unknown[])
+- logError · method · L46-L49 — private logError(message: string, error?: unknown)
+- onStatusChange · method · L51-L63 — onStatusChange(fn: StatusListener): () => void
+- getAvailablePrinters · method · L68-L73 — getAvailablePrinters(): { bluetooth: boolean; imin: boolean }
+- connect · method · L78-L105 — async connect(savedConfig?: PrinterConfig): Promise<boolean>
+- connectImin · method · L110-L129 — async connectImin(savedConfig?: PrinterConfig): Promise<boolean>
+- connectBluetooth · method · L134-L146 — async connectBluetooth(savedConfig?: PrinterConfig): Promise<boolean>
+- disconnect · method · L151-L161 — async disconnect(): Promise<void>
+- autoReconnect · method · L166-L175 — async autoReconnect(): Promise<boolean>
+- forceReconnect · method · L180-L191 — async forceReconnect(): Promise<boolean>
+- print · method · L196-L200 — async print(data: Uint8Array): Promise<boolean>
+- printReceipt · method · L202-L211 — async printReceipt(data: Uint8Array, jobId: string): Promise<IMinPrintJobResult | boolean>
+- printNow · method · L213-L238 — private async printNow(data: Uint8Array): Promise<boolean>

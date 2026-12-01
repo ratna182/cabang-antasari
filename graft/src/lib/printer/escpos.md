@@ -1,0 +1,37 @@
+# src/lib/printer/escpos.ts
+
+- bytes · function · L1-L3 — function bytes(...arr: number[]): Uint8Array
+- textEncoder · function · L5-L7 — function textEncoder(text: string): Uint8Array
+- initPrinter · function · L9-L12 — function initPrinter(): Uint8Array
+- feedAndCut · function · L14-L22 — function feedAndCut(lines: number = 3): Uint8Array
+- setText · function · L24-L26 — function setText(text: string): Uint8Array
+- setAlign · function · L28-L31 — function setAlign(mode: 'left' | 'center' | 'right'): Uint8Array
+- setBold · function · L33-L35 — function setBold(on: boolean): Uint8Array
+- setFontSize · function · L37-L40 — function setFontSize(width: 1 | 2, height: 1 | 2 = 1): Uint8Array
+- setLineSpacing · function · L42-L44 — function setLineSpacing(spacing: number): Uint8Array
+- compose · function · L46-L55 — function compose(...arrays: Uint8Array[]): Uint8Array
+- padRight · function · L57-L60 — function padRight(text: string, totalWidth: number): string
+- drawLine · function · L62-L64 — function drawLine(width: number): string
+- formatRupiah · function · L66-L68 — function formatRupiah(amount: number): string
+- setCharset · function · L71-L74 — function setCharset(charset: number = 0): Uint8Array
+- setCodePage · function · L76-L79 — function setCodePage(codepage: number = 0): Uint8Array
+- setInternalFont · function · L81-L84 — function setInternalFont(font: 'A' | 'B' = 'A'): Uint8Array
+- setPrintDensity · function · L86-L89 — function setPrintDensity(density: number = 7): Uint8Array
+- setPrintSpeed · function · L91-L94 — function setPrintSpeed(speed: number = 3): Uint8Array
+- setStatusBackCommand · function · L96-L99 — function setStatusBackCommand(): Uint8Array
+- enablePanelButtons · function · L101-L104 — function enablePanelButtons(): Uint8Array
+- setUpsideDownMode · function · L106-L109 — function setUpsideDownMode(on: boolean): Uint8Array
+- setWhiteOnBlack · function · L111-L114 — function setWhiteOnBlack(on: boolean): Uint8Array
+- underline · function · L116-L119 — function underline(mode: 0 | 1 | 2 = 0): Uint8Array
+- setCharacterSpacing · function · L121-L124 — function setCharacterSpacing(spacing: number = 0): Uint8Array
+- setLeftMargin · function · L126-L129 — function setLeftMargin(margin: number = 0): Uint8Array
+- setPrintAreaWidth · function · L131-L136 — function setPrintAreaWidth(width: number = 48): Uint8Array
+- setAbsolutePosition · function · L138-L143 — function setAbsolutePosition(position: number = 0): Uint8Array
+- setRelativePosition · function · L145-L150 — function setRelativePosition(position: number = 0): Uint8Array
+- printNVImage · function · L152-L155 — function printNVImage(imageNumber: number = 1): Uint8Array
+- selectUserNVImage · function · L157-L160 — function selectUserNVImage(imageNumber: number = 1): Uint8Array
+- setHorizontalTab · function · L162-L165 — function setHorizontalTab(position: number = 8): Uint8Array
+- setVerticalTabPositions · function · L167-L175 — function setVerticalTabPositions(positions: number[]): Uint8Array
+- setPanelButton · function · L177-L180 — function setPanelButton(mode: number = 0): Uint8Array
+- setBuzzer · function · L182-L185 — function setBuzzer(m: number = 1, t: number = 1, n: number = 1): Uint8Array
+- setDrawer · function · L187-L190 — function setDrawer(pin: number = 0, t1: number = 1, t2: number = 1): Uint8Array

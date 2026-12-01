@@ -1,0 +1,23 @@
+# src/lib/printer/bluetooth-types.ts
+
+- BluetoothDevice · interface · L4-L9 — interface BluetoothDevice
+- addEventListener · method · L8-L8 — addEventListener(event: string, handler: (event: Event) => void): void
+- BluetoothRemoteGATTServer · interface · L11-L17 — interface BluetoothRemoteGATTServer
+- connect · method · L13-L13 — connect(): Promise<BluetoothRemoteGATTServer>
+- disconnect · method · L14-L14 — disconnect(): void
+- getPrimaryService · method · L15-L15 — getPrimaryService(uuid: string): Promise<BluetoothRemoteGATTService>
+- getPrimaryServices · method · L16-L16 — getPrimaryServices(): Promise<BluetoothRemoteGATTService[]>
+- BluetoothRemoteGATTService · interface · L19-L22 — interface BluetoothRemoteGATTService
+- getCharacteristic · method · L20-L20 — getCharacteristic(uuid: string): Promise<BluetoothRemoteGATTCharacteristic>
+- getCharacteristics · method · L21-L21 — getCharacteristics(): Promise<BluetoothRemoteGATTCharacteristic[]>
+- BluetoothRemoteGATTCharacteristic · interface · L24-L35 — interface BluetoothRemoteGATTCharacteristic
+- writeValueWithResponse · method · L31-L31 — writeValueWithResponse(value: BufferSource): Promise<void>
+- writeValueWithoutResponse · method · L32-L32 — writeValueWithoutResponse(value: BufferSource): Promise<void>
+- startNotifications · method · L33-L33 — startNotifications(): Promise<void>
+- addEventListener · method · L34-L34 — addEventListener(event: string, handler: (event: Event) => void): void
+- Bluetooth · interface · L37-L40 — interface Bluetooth
+- requestDevice · method · L38-L38 — requestDevice(options: RequestDeviceOptions): Promise<BluetoothDevice>
+- getDevices · method · L39-L39 — getDevices(): Promise<BluetoothDevice[]>
+- RequestDeviceOptions · interface · L42-L46 — interface RequestDeviceOptions
+- BluetoothRequestFilter · interface · L48-L53 — interface BluetoothRequestFilter
+- Navigator · interface · L57-L59 — interface Navigator

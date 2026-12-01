@@ -1,0 +1,23 @@
+# src/app/transaksi/TransaksiClient.tsx
+
+- Menu · interface · L14-L21 — interface Menu
+- CartItem · interface · L23-L31 — interface CartItem
+- CompletedTransaksi · interface · L33-L49 — interface CompletedTransaksi
+- ActiveOrder · type · L51-L54 — type ActiveOrder = CompletedTransaksi & { updatedAt: string minutesOpen: number }
+- TransaksiClientProps · interface · L56-L68 — interface TransaksiClientProps
+- TransaksiClient · function · L72-L925 — function TransaksiClient({ session, menus: initialMenus, initialActiveOrders, isKasirClosed }: TransaksiClientProps)
+- handler · function · L112-L112 — handler = ()
+- selectOrder · function · L177-L183 — function selectOrder(order: ActiveOrder)
+- addToCart · function · L185-L196 — function addToCart(menu: Menu)
+- itemUnitPrice · function · L198-L198 — function itemUnitPrice(item: CartItem)
+- saveCartItemEdit · function · L200-L207 — function saveCartItemEdit()
+- updateQty · function · L209-L221 — function updateQty(menuId: string, delta: number)
+- removeFromCart · function · L223-L225 — function removeFromCart(menuId: string)
+- resetOrderInput · function · L227-L234 — function resetOrderInput()
+- handleCheckout · function · L240-L271 — async function handleCheckout()
+- handlePrintReceipt · function · L273-L338 — async function handlePrintReceipt()
+- handleUpdateSavedItem · function · L340-L351 — async function handleUpdateSavedItem(itemId: string, qty: number)
+- handleDeleteSavedItem · function · L353-L359 — async function handleDeleteSavedItem(itemId: string)
+- handleDeleteOrder · function · L361-L372 — async function handleDeleteOrder(orderId: string)
+- handlePayOrder · function · L374-L409 — async function handlePayOrder()
+- handleNewOrder · function · L411-L414 — function handleNewOrder()

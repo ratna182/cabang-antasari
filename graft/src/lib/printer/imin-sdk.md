@@ -1,0 +1,26 @@
+# src/lib/printer/imin-sdk.ts
+
+- StatusListener · type · L3-L3 — type StatusListener = (status: PrinterStatus) => void
+- Window · interface · L32-L44 — interface Window
+- IMinPrinter · class · L47-L298 — class IMinPrinter implements IMinPrinterSDK
+- status · method · L53-L55 — get status(): PrinterStatus
+- error · method · L57-L59 — get error(): string
+- setStatus · method · L61-L64 — private setStatus(status: PrinterStatus)
+- log · method · L66-L68 — private log(message: string, ...args: unknown[])
+- logError · method · L70-L73 — private logError(message: string, error?: unknown)
+- onStatusChange · method · L75-L78 — onStatusChange(fn: StatusListener): () => void
+- isSupported · method · L80-L83 — isSupported(): boolean
+- connect · method · L85-L87 — async connect(): Promise<boolean>
+- reconnect · method · L93-L102 — async reconnect(): Promise<boolean>
+- connectWithTimeout · method · L104-L141 — private async connectWithTimeout(timeoutMs: number): Promise<boolean>
+- disconnect · method · L143-L154 — async disconnect(): Promise<void>
+- print · method · L156-L177 — async print(data: Uint8Array): Promise<boolean>
+- printJob · method · L179-L204 — async printJob(jobId: string, data: Uint8Array): Promise<IMinPrintJobResult>
+- getStatus · method · L206-L218 — async getStatus(): Promise<PrinterStatus>
+- getDiagnostics · method · L220-L228 — async getDiagnostics(): Promise<string | null>
+- getAppVersion · method · L230-L238 — async getAppVersion(): Promise<string | null>
+- testSpp · method · L240-L248 — async testSpp(paperWidth: '58mm' | '80mm' = '58mm'): Promise<Record<string, unknown> | null>
+- printEscPos · method · L251-L254 — async printEscPos(commands: Uint8Array[]): Promise<boolean>
+- printText · method · L257-L281 — async printText(text: string, options: { bold?: boolean; align?: 'left' | 'center'; size?: 'normal' | 'large' } = {}): Promise<boolean>
+- cutPaper · method · L284-L286 — async cutPaper(): Promise<boolean>
+- combineUint8Arrays · method · L288-L297 — private combineUint8Arrays(arrays: Uint8Array[]): Uint8Array
