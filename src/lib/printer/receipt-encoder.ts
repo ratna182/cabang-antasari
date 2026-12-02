@@ -86,6 +86,7 @@ export function encodeReceipt(
   }
 
   parts.push(encodeLine(centerText('Seafood 08 Vian Jaya', w), true, 'center', 2))
+  parts.push(encodeLine(centerText('Cabang Antasari', w), true, 'center'))
   if (data.warungAlamat) {
     parts.push(encodeLine(centerText(data.warungAlamat, w), true, 'center'))
   }

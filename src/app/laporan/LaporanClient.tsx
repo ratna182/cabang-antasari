@@ -599,7 +599,7 @@ export default function LaporanClient({ warungId, warungNama, warungKode, warung
           <div className="print-divider" />
           <div className="print-footer">
             <p>*** REKAPITULASI RESMI ***</p>
-            <p>Kasir Vian Jaya 08</p>
+            <p>Kasir Vian Jaya 08 - Antasari</p>
           </div>
         </div>
       )}

@@ -25,8 +25,8 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
-  title: 'Kasir Vian Jaya 08 — Seafood & Nasi Uduk',
-  description: 'Aplikasi kasir untuk Warung Seafood & Nasi Uduk Vian Jaya 08',
+  title: 'Kasir Vian Jaya 08 Antasari — Seafood & Nasi Uduk',
+  description: 'Aplikasi kasir untuk Warung Seafood & Nasi Uduk Vian Jaya 08 Cabang Antasari',
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',

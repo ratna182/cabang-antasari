@@ -355,7 +355,7 @@ function LaporanCard({ sesi, printerWidth }: { sesi: KasirSesi; printerWidth: '5
           </div>
 
           <div style={{ borderTop: '1px dashed var(--color-border)', marginTop: '0.5rem', paddingTop: '0.5rem', textAlign: 'center', fontSize: '0.75rem', color: 'var(--color-text-muted)' }}>
-            *** REKAPITULASI RESMI ***<br />Kasir Vian Jaya 08
+            *** REKAPITULASI RESMI ***<br />Kasir Vian Jaya 08 - Antasari
           </div>
         </div>
       )}
@@ -438,7 +438,7 @@ function LaporanCard({ sesi, printerWidth }: { sesi: KasirSesi; printerWidth: '5
         <div className="print-divider" />
         <div className="print-footer">
           <p>*** REKAPITULASI RESMI ***</p>
-          <p>Kasir Vian Jaya 08</p>
+          <p>Kasir Vian Jaya 08 - Antasari</p>
         </div>
       </div>
     </div>

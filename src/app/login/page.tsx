@@ -80,7 +80,7 @@ export default function LoginPage() {
           {/* Logo & branding */}
           <div className="login-header">
             <div className="login-logo">VJ</div>
-            <h1 className="login-title">Vian Jaya 08</h1>
+            <h1 className="login-title">Vian Jaya 08 Antasari</h1>
             <p className="login-subtitle">Seafood & Nasi Uduk</p>
             <p className="login-desc">Sistem Kasir Digital</p>
           </div>
@@ -152,7 +152,7 @@ export default function LoginPage() {
           </form>
 
           <p className="login-footer">
-            Kasir Vian Jaya 08 — v1.0
+            Kasir Vian Jaya 08 Antasari — v1.0
           </p>
         </div>
       </div>

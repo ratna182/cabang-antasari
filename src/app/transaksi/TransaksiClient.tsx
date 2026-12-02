@@ -70,8 +70,9 @@ interface TransaksiClientProps {
 const TABLE_SECTION_GAP = '__table-section-gap__'
 
 export default function TransaksiClient({ session, menus: initialMenus, initialActiveOrders, isKasirClosed }: TransaksiClientProps) {
+  const isAntasari = session.username.toLowerCase().includes('antasari') || session.warungNama?.toLowerCase().includes('antasari')
   const isKranggan = session.username.toLowerCase().includes('kranggan') || session.warungNama?.toLowerCase().includes('kranggan')
-  const hasLesehan = session.username === 'kasir1' || isKranggan
+  const hasLesehan = session.username === 'kasir1' || isKranggan || isAntasari
   const quickTables = hasLesehan ? [...LESEHAN, TABLE_SECTION_GAP, ...QUICK_TABLES] : QUICK_TABLES
   const [cart, setCart] = useState<CartItem[]>([])
   const [nomorMeja, setNomorMeja] = useState('')

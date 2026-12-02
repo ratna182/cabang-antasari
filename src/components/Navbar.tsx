@@ -23,7 +23,7 @@ export default function Navbar({ session, activePage }: NavbarProps) {
         <Link href="/dashboard" style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', textDecoration: 'none', color: 'inherit' }}>
           <div className="navbar-logo">VJ</div>
           <div>
-            <div className="navbar-title">Vian Jaya</div>
+            <div className="navbar-title">Vian Jaya Antasari</div>
             <div className="navbar-subtitle">Seafood &amp; Nasi Uduk</div>
           </div>
         </Link>

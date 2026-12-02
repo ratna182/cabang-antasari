@@ -80,6 +80,7 @@ export function encodeLaporan(
 
   // Header sama seperti struk customer
   parts.push(encodeLine(centerText('Seafood 08 Vian Jaya', w), true, 'center', 2))
+  parts.push(encodeLine(centerText('Cabang Antasari', w), true, 'center'))
   if (warungAlamat) {
     parts.push(encodeLine(centerText(warungAlamat, w), true, 'center'))
   }
@@ -181,7 +182,7 @@ export function encodeLaporan(
   parts.push(encodeLine(drawLine(w), true))
 
   parts.push(encodeLine(centerText('*** REKAPITULASI RESMI ***', w), true, 'center'))
-  parts.push(encodeLine(centerText('Kasir Vian Jaya 08', w), true, 'center'))
+  parts.push(encodeLine(centerText('Kasir Vian Jaya 08 - Antasari', w), true, 'center'))
 
   // Cut immediately after the final line; the iMin cutter already handles its minimum feed.
   parts.push(setLineSpacing(20))
