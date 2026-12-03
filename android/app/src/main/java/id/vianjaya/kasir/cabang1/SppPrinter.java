@@ -97,7 +97,7 @@ public final class SppPrinter {
             if (adapter == null) return bluetoothOff();
             Selection selection = selectDevice(adapter.getBondedDevices());
             if (selection.device == null) return noDevice(adapter);
-            return openSocketAndReport(adapter, selection, state, null);
+            return connectWithRetry(adapter, selection, state, null);
         }));
         return await(probe, "spp-connect-failed", state);
     }
@@ -109,7 +109,7 @@ public final class SppPrinter {
             if (adapter == null) return bluetoothOff();
             Selection selection = selectDevice(adapter.getBondedDevices());
             if (selection.device == null) return noDevice(adapter);
-            return send(adapter, selection, data, state);
+            return connectWithRetry(adapter, selection, state, data);
         }));
         return await(job, "spp-connect-failed", state);
     }
@@ -215,56 +215,31 @@ public final class SppPrinter {
         }
     }
 
-    private JSONObject openSocketAndReport(BluetoothAdapter adapter, Selection selection, PrintState state, byte[] data) {
-        BluetoothSocket socket = null;
-        try {
-            socket = openSocket(adapter, selection.device, false, state);
-            markConnected(selection);
-            if (data == null) return success(state, 0);
-            JSONObject written = write(socket, data, state);
-            if (written.optBoolean("ok", false)) markConnected(selection);
-            return written;
-        } catch (Throwable error) {
-            if (state.flushed) {
-                markConnected(selection);
-                return success(state, state.bytes);
+    /** Opens UUID, then reflection channel 1. Passing null data probes the connection without printing. */
+    private JSONObject connectWithRetry(BluetoothAdapter adapter, Selection selection, PrintState state, byte[] data) {
+        Throwable lastError = null;
+        JSONObject lastResult = null;
+        for (boolean reflection : new boolean[]{false, true}) {
+            BluetoothSocket socket = null;
+            try {
+                socket = openSocket(adapter, selection.device, reflection, state);
+                JSONObject result = data == null ? success(state, 0) : write(socket, data, state);
+                if (result.optBoolean("ok", false)) markConnected(selection);
+                if (result.optBoolean("ok", false) || reflection) return result;
+                lastResult = result;
+            } catch (Throwable error) {
+                if (state.flushed) {
+                    markConnected(selection);
+                    return success(state, state.bytes);
+                }
+                lastError = error;
+                lastResult = null;
+            } finally {
+                closeQuietly(socket);
             }
-            return failure("spp-connect-failed", error);
-        } finally {
-            closeQuietly(socket);
         }
-    }
-
-    private JSONObject send(BluetoothAdapter adapter, Selection selection, byte[] data, PrintState state) {
-        BluetoothSocket socket = null;
-        try {
-            socket = openSocket(adapter, selection.device, false, state);
-            JSONObject written = write(socket, data, state);
-            if (written.optBoolean("ok", false)) markConnected(selection);
-            if (written.optBoolean("ok", false)) return written;
-        } catch (Throwable error) {
-            if (state.flushed) {
-                markConnected(selection);
-                return success(state, state.bytes);
-            }
-        } finally {
-            closeQuietly(socket);
-        }
-
-        try {
-            socket = openSocket(adapter, selection.device, true, state);
-            JSONObject written = write(socket, data, state);
-            if (written.optBoolean("ok", false)) markConnected(selection);
-            return written;
-        } catch (Throwable error) {
-            if (state.flushed) {
-                markConnected(selection);
-                return success(state, state.bytes);
-            }
-            return failure("spp-connect-failed", error);
-        } finally {
-            closeQuietly(socket);
-        }
+        if (lastResult != null) return lastResult;
+        return failure("spp-connect-failed", lastError);
     }
 
     private BluetoothSocket openSocket(BluetoothAdapter adapter, BluetoothDevice device, boolean reflection, PrintState state) throws Exception {
