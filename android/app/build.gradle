@@ -10,7 +10,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "id.vianjaya.kasir.cabang1"
+        applicationId "id.vianjaya.kasir.antasari"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 9

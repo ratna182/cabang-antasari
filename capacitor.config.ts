@@ -9,7 +9,7 @@ if (serverUrl && !/^https:\/\//.test(serverUrl)) {
 }
 
 const config: CapacitorConfig = {
-  appId: process.env.CAPACITOR_APP_ID || 'id.vianjaya.kasir.cabang1',
+  appId: process.env.CAPACITOR_APP_ID || 'id.vianjaya.kasir.antasari',
   appName: process.env.CAPACITOR_APP_NAME || 'Kasir Vian Jaya 08',
   webDir: 'www',
   server: serverUrl ? { url: serverUrl, androidScheme: 'https' } : undefined,
