@@ -85,7 +85,7 @@ export function encodeReceipt(
     parts.push(encodeLine(centerText('*** CETAK ULANG STRUK RESMI ***', w), true, 'center', 1))
   }
 
-  parts.push(encodeLine(centerText('Seafood 08 Vian Jaya', w), true, 'center', 2))
+  parts.push(encodeLine(centerText('Seafood Vian Jaya 08', w), true, 'center', 2))
   parts.push(encodeLine(centerText('Cabang Antasari', w), true, 'center'))
   if (data.warungAlamat) {
     parts.push(encodeLine(centerText(data.warungAlamat, w), true, 'center'))
@@ -99,8 +99,14 @@ export function encodeReceipt(
   const date = new Date(t.createdAt)
   const dateStr = date.toLocaleDateString('sv-SE')
   const timeStr = date.toLocaleTimeString('id-ID')
-  parts.push(encodeLine(`${dateStr}  ${timeStr}`, true, 'left'))
-  parts.push(encodeLine(`Kasir : ${data.cashier}`, true, 'right'))
+  const meta = `${dateStr}  ${timeStr}`
+  const kasir = `Kasir : ${data.cashier}`
+  if (meta.length + kasir.length + 2 <= w) {
+    parts.push(encodeLine(meta + ' '.repeat(w - meta.length - kasir.length) + kasir, true))
+  } else {
+    parts.push(encodeLine(meta, true))
+    parts.push(encodeLine(rightText(kasir, w), true))
+  }
 
   parts.push(encodeLine(drawLine(w), true))
 
@@ -120,14 +126,19 @@ export function encodeReceipt(
   parts.push(encodeLine(drawLine(w), true))
 
   const totalQty = t.items.reduce((acc, item) => acc + item.qty, 0)
+  const totalAmount = formatRupiah(t.total)
   parts.push(encodeLine(`Total QTY : ${totalQty}`, true))
-  parts.push(encodeLine(`Subtotal   ${formatRupiah(t.total)}`, true))
+  parts.push(encodeLine(padRight('Sub Total', w - totalAmount.length) + totalAmount, true))
+  parts.push(encodeLine(padRight('Total', w - totalAmount.length) + totalAmount, true))
 
-  parts.push(encodeLine(drawLine(w), true))
+  const method = t.metodePembayaran
+  if (method && method !== 'CASH') {
+    const label = method === 'TRANSFER' ? 'Transfer' : method === 'QRIS' ? 'QRIS' : method
+    const bayar = `Bayar (${label})`
+    parts.push(encodeLine(padRight(bayar, w - totalAmount.length) + totalAmount, true))
+  }
 
-  parts.push(encodeLine(`Total      ${formatRupiah(t.total)}`, true, 'left', 2))
-  
-  const isCash = t.metodePembayaran === 'CASH'
+  const isCash = method === 'CASH'
   if (isCash && data.uangDiterima !== undefined) {
     parts.push(encodeLine(`Tunai      ${formatRupiah(data.uangDiterima)}`, true))
     parts.push(encodeLine(`Kembali    ${formatRupiah(data.kembalian ?? 0)}`, true))
@@ -135,10 +146,17 @@ export function encodeReceipt(
 
   parts.push(encodeLine(drawLine(w), true))
 
-  parts.push(encodeLine(centerText('Terimakasih', w), true, 'center'))
+  parts.push(encodeLine(centerText('Terima Kasih', w), true, 'center'))
   parts.push(encodeLine(centerText('Selamat Datang Kembali', w), true, 'center'))
-  parts.push(encodeLine(centerText('Kritik & Saran', w), true, 'center'))
-  parts.push(encodeLine(centerText('WA 0852-8000-4508', w), true, 'center'))
+  const contact = 'Kritik dan Saran WA: 0852-8000-4508'
+  if (contact.length <= w) {
+    parts.push(encodeLine(centerText(contact, w), true, 'center'))
+  } else {
+    parts.push(encodeLine(centerText('Kritik dan Saran', w), true, 'center'))
+    parts.push(encodeLine(centerText('WA: 0852-8000-4508', w), true, 'center'))
+  }
+  // The cutter sits above the print head; feed like EscPosReceiptBuilder so the footer clears it.
+  parts.push(setText('\n\n\n\n'))
 
   // Reset spacing before cutting so the printer does not feed a large blank margin.
   parts.push(setLineSpacing(20))
